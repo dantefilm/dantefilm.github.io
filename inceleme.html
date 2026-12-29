@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#14100d">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Store review · Dante</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <p class="brand">Dante</p>
+</header>
+<main>
+<h1>Store review sign-in</h1>
+<p>This page is only for the App Store and Google Play review teams.</p>
+<p id="open" hidden>Open it on the phone that has Dante installed, then tap the button. Dante opens its sign-in page; use the user name and password from the review notes.</p>
+<p id="go" hidden><a class="button" id="link">Open Dante</a></p>
+<p id="odd">This address is not complete. Please copy the whole address from the review notes, with everything after the # sign.</p>
+</main>
+<script>
+function show() {
+  var part = /^#([a-z][a-z0-9]*(?:\.[a-z][a-z0-9]*)+)\/([a-z0-9]+(?:-[a-z0-9]+)*)$/i.exec(location.hash);
+  if (part) document.getElementById("link").href = part[1] + "://inceleme/" + part[2];
+  document.getElementById("open").hidden = document.getElementById("go").hidden = !part;
+  document.getElementById("odd").hidden = !!part;
+}
+show();
+addEventListener("hashchange", show);
+</script>
+</body>
+</html>
